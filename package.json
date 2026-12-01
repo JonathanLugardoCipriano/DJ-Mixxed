@@ -1,0 +1,46 @@
+{
+  "name": "aura-dj-ai-beta",
+  "productName": "AURA DJ AI Beta",
+  "version": "0.1.0-beta.1",
+  "description": "Beta de escritorio para AURA DJ AI",
+  "author": "AURA DJ AI",
+  "private": true,
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir \"--config.directories.output=%LOCALAPPDATA%\\AURA-DJ-AI-Beta-release\"",
+    "dist:win": "electron-builder --win nsis portable \"--config.directories.output=%LOCALAPPDATA%\\AURA-DJ-AI-Beta-release\""
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.auradj.ai.beta",
+    "productName": "AURA DJ AI Beta",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "consola_dj_ia_automix_bloques_de_1_hora.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
